@@ -1,0 +1,5 @@
+<map id="protocols/modbus/include/modbus_master.h" name="protocols/modbus/include/modbus_master.h">
+<area shape="rect" id="Node000001" title="Modbus RTU master interface." alt="" coords="5,5,195,45"/>
+<area shape="rect" id="Node000002" href="$modbus__master_8c.html" title=" " alt="" coords="19,93,181,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,59,103,93,97,93,97,59"/>
+</map>

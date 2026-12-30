@@ -1,0 +1,10 @@
+<map id="hw_interface/interfaces/i2c" name="hw_interface/interfaces/i2c">
+<area shape="rect" id="node1" href="dir_f2c08dc4c222595c36c44f2b0acebf55.html" title="i2c" alt="" coords="82,52,123,77"/>
+<area shape="rect" id="node2" href="dir_10d314f255ddcd8a45fd482a49f8c448.html" title="hw_device" alt="" coords="5,125,96,151"/>
+<area shape="poly" id="edge1" href="dir_000005_000003.html" alt="" coords="96,79,69,116,65,113,92,76"/>
+<area shape="rect" id="edge1-headlabel" href="dir_000005_000003.html" title="1" alt="" coords="72,108,81,123"/>
+<area shape="rect" id="node3" href="dir_8c69fc5bbfe8c847eed42ce811e98a13.html" title="include" alt="" coords="120,125,189,151"/>
+<area shape="poly" id="edge2" href="dir_000005_000008.html" alt="" coords="113,76,140,113,136,116,109,79"/>
+<area shape="rect" id="edge2-headlabel" href="dir_000005_000008.html" title="1" alt="" coords="138,98,147,113"/>
+<area shape="rect" id="clust1" href="dir_2ab533b3c1161433d65f3c238a9b54f8.html" title="interfaces" alt="" coords="60,16,147,88"/>
+</map>

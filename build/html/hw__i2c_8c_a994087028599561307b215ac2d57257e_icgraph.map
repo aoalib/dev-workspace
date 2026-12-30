@@ -1,0 +1,9 @@
+<map id="hw_i2c_get_ops" name="hw_i2c_get_ops">
+<area shape="rect" id="Node000001" title=" " alt="" coords="196,55,321,80"/>
+<area shape="rect" id="Node000002" href="$hw__i2c_8c.html#a3983ef7e80c4fb794ba04e587c4f1343" title=" " alt="" coords="25,5,128,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,54,124,33,125,28,199,49"/>
+<area shape="rect" id="Node000003" href="$hw__i2c_8c.html#a05faec3a48c397611ff09252560a7d67" title=" " alt="" coords="23,55,130,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="182,70,130,70,130,65,182,65"/>
+<area shape="rect" id="Node000004" href="$hw__i2c_8c.html#ab4b3bf00176fcb49915c6d0b925b37af" title=" " alt="" coords="5,104,148,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="199,86,125,106,124,101,198,81"/>
+</map>

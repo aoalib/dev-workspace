@@ -1,0 +1,34 @@
+<map id="components/protocols/modbus/include/modbus_master.h" name="components/protocols/modbus/include/modbus_master.h">
+<area shape="rect" id="Node000001" title="Modbus RTU master interface." alt="" coords="273,5,458,60"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="329,255,399,280"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="273,49,170,70,119,84,73,102,36,123,14,147,9,160,9,174,14,189,25,205,44,219,73,231,151,248,239,258,315,262,315,268,238,263,150,254,71,236,41,224,21,208,9,191,4,175,4,159,9,144,33,119,70,97,117,79,169,65,272,44"/>
+<area shape="rect" id="Node000003" href="$hw__status_8h.html" title="Status codes shared by the framework and its drivers." alt="" coords="614,255,714,280"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="459,51,514,69,570,96,622,132,645,155,664,180,670,195,673,211,672,241,667,241,668,211,665,196,659,183,641,158,619,137,567,101,512,74,458,56"/>
+<area shape="rect" id="Node000004" href="$modbus__rtu_8h.html" title="Generic Modbus RTU protocol definitions." alt="" coords="179,108,290,133"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="327,62,265,103,262,98,324,58"/>
+<area shape="rect" id="Node000008" href="$rs485_8h.html" title="Generic half&#45;duplex RS485 transport interface." alt="" coords="410,108,481,133"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="392,58,427,96,423,99,388,62"/>
+<area shape="poly" id="edge6_Node000004_Node000002" title=" " alt="" coords="180,129,121,138,66,153,46,163,34,175,31,189,39,205,57,219,85,230,159,247,242,257,315,262,315,267,241,262,158,252,83,235,55,223,35,208,26,189,29,173,43,159,64,148,120,133,179,124"/>
+<area shape="poly" id="edge8_Node000004_Node000003" title=" " alt="" coords="290,122,372,129,467,140,554,156,588,167,614,179,629,192,641,208,658,240,653,243,637,211,625,196,611,184,586,172,552,161,466,145,372,134,290,128"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="244,181,327,207"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="245,132,271,169,267,172,241,135"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="49,181,124,207"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="212,136,124,178,122,173,210,131"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="149,181,219,207"/>
+<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="229,135,202,172,198,169,224,132"/>
+<area shape="poly" id="edge11_Node000008_Node000002" title=" " alt="" coords="433,136,412,156,392,183,379,212,371,241,366,240,374,211,387,180,408,153,429,132"/>
+<area shape="poly" id="edge17_Node000008_Node000003" title=" " alt="" coords="481,121,517,126,558,137,599,154,635,179,654,209,664,240,658,242,650,211,632,183,597,158,556,142,516,132,481,127"/>
+<area shape="poly" id="edge10_Node000008_Node000005" title=" " alt="" coords="421,136,325,178,323,173,419,131"/>
+<area shape="rect" id="Node000009" href="$hw__gpio_8h.html" title=" " alt="" coords="401,181,489,207"/>
+<area shape="poly" id="edge12_Node000008_Node000009" title=" " alt="" coords="448,134,448,168,443,168,443,134"/>
+<area shape="rect" id="Node000010" href="$hw__interface_8h.html" title=" " alt="" coords="471,255,590,280"/>
+<area shape="poly" id="edge16_Node000008_Node000010" title=" " alt="" coords="481,121,514,125,551,135,586,153,614,180,619,190,620,201,610,220,592,236,570,250,567,246,589,232,606,217,614,200,614,191,610,183,583,157,549,140,513,131,480,126"/>
+<area shape="rect" id="Node000011" href="$hw__uart_8h.html" title="Generic UART interface. Line settings (baud, parity, stop bits) are the backend&#39;s job when it opens t..." alt="" coords="514,181,601,207"/>
+<area shape="poly" id="edge18_Node000008_Node000011" title=" " alt="" coords="465,131,529,171,526,176,462,136"/>
+<area shape="poly" id="edge13_Node000009_Node000002" title=" " alt="" coords="434,209,389,248,386,244,431,205"/>
+<area shape="poly" id="edge15_Node000009_Node000003" title=" " alt="" coords="481,204,616,248,615,253,480,209"/>
+<area shape="poly" id="edge14_Node000009_Node000010" title=" " alt="" coords="461,205,508,244,505,248,457,209"/>
+<area shape="poly" id="edge19_Node000011_Node000002" title=" " alt="" coords="527,209,409,252,407,247,525,204"/>
+<area shape="poly" id="edge21_Node000011_Node000003" title=" " alt="" coords="576,204,637,245,634,249,573,209"/>
+<area shape="poly" id="edge20_Node000011_Node000010" title=" " alt="" coords="556,208,542,243,537,241,551,206"/>
+</map>

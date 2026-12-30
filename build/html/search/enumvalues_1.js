@@ -1,0 +1,21 @@
+var searchData=
+[
+  ['modbus_5fexception_5facknowledge_0',['MODBUS_EXCEPTION_ACKNOWLEDGE',['../modbus__rtu_8h.html#ae625aaf47d3ea2c82d925781081ef8e6a336499b7cd223cab9da29e3080700e8e',1,'modbus_rtu.h']]],
+  ['modbus_5fexception_5fgateway_5fpath_5funavailable_1',['MODBUS_EXCEPTION_GATEWAY_PATH_UNAVAILABLE',['../modbus__rtu_8h.html#ae625aaf47d3ea2c82d925781081ef8e6afc4110fe97938c4dc9670b7f0911a5fc',1,'modbus_rtu.h']]],
+  ['modbus_5fexception_5fgateway_5ftarget_5ffailed_2',['MODBUS_EXCEPTION_GATEWAY_TARGET_FAILED',['../modbus__rtu_8h.html#ae625aaf47d3ea2c82d925781081ef8e6aefca910cc64e7814da20ef0d008b299c',1,'modbus_rtu.h']]],
+  ['modbus_5fexception_5fillegal_5fdata_5faddress_3',['MODBUS_EXCEPTION_ILLEGAL_DATA_ADDRESS',['../modbus__rtu_8h.html#ae625aaf47d3ea2c82d925781081ef8e6a680b30f0c30b63efe7a4789779b8cbc2',1,'modbus_rtu.h']]],
+  ['modbus_5fexception_5fillegal_5fdata_5fvalue_4',['MODBUS_EXCEPTION_ILLEGAL_DATA_VALUE',['../modbus__rtu_8h.html#ae625aaf47d3ea2c82d925781081ef8e6a430fae73907652578aacb8a8ea3dc93a',1,'modbus_rtu.h']]],
+  ['modbus_5fexception_5fillegal_5ffunction_5',['MODBUS_EXCEPTION_ILLEGAL_FUNCTION',['../modbus__rtu_8h.html#ae625aaf47d3ea2c82d925781081ef8e6ab82b03e8308d8b59dbfe9ab65f1384ab',1,'modbus_rtu.h']]],
+  ['modbus_5fexception_5fmemory_5fparity_5ferror_6',['MODBUS_EXCEPTION_MEMORY_PARITY_ERROR',['../modbus__rtu_8h.html#ae625aaf47d3ea2c82d925781081ef8e6ada280262a56e6067666f4f6c1c0dbe21',1,'modbus_rtu.h']]],
+  ['modbus_5fexception_5fnone_7',['MODBUS_EXCEPTION_NONE',['../modbus__rtu_8h.html#ae625aaf47d3ea2c82d925781081ef8e6afda93cde93cdc985a0433f261dec44e5',1,'modbus_rtu.h']]],
+  ['modbus_5fexception_5fslave_5fdevice_5fbusy_8',['MODBUS_EXCEPTION_SLAVE_DEVICE_BUSY',['../modbus__rtu_8h.html#ae625aaf47d3ea2c82d925781081ef8e6a5327456038e020b7601bf66d86f22409',1,'modbus_rtu.h']]],
+  ['modbus_5fexception_5fslave_5fdevice_5ffailure_9',['MODBUS_EXCEPTION_SLAVE_DEVICE_FAILURE',['../modbus__rtu_8h.html#ae625aaf47d3ea2c82d925781081ef8e6a6d9e3787be9fde135e42fa8a837b540d',1,'modbus_rtu.h']]],
+  ['modbus_5ffc_5fread_5fcoils_10',['MODBUS_FC_READ_COILS',['../modbus__rtu_8h.html#a4168fc2b8595a5317172d26481ca9aeaaa2896039c3bda057794a4fa80afd4565',1,'modbus_rtu.h']]],
+  ['modbus_5ffc_5fread_5fdiscrete_5finputs_11',['MODBUS_FC_READ_DISCRETE_INPUTS',['../modbus__rtu_8h.html#a4168fc2b8595a5317172d26481ca9aeaaae436c5da0059315928c4436de92794c',1,'modbus_rtu.h']]],
+  ['modbus_5ffc_5fread_5fholding_5fregisters_12',['MODBUS_FC_READ_HOLDING_REGISTERS',['../modbus__rtu_8h.html#a4168fc2b8595a5317172d26481ca9aeaa81985adbf4d5b7f1e26720af1e580970',1,'modbus_rtu.h']]],
+  ['modbus_5ffc_5fread_5finput_5fregisters_13',['MODBUS_FC_READ_INPUT_REGISTERS',['../modbus__rtu_8h.html#a4168fc2b8595a5317172d26481ca9aeaad594981378da3f3c45b21ebc7dbe93c9',1,'modbus_rtu.h']]],
+  ['modbus_5ffc_5fwrite_5fmultiple_5fcoils_14',['MODBUS_FC_WRITE_MULTIPLE_COILS',['../modbus__rtu_8h.html#a4168fc2b8595a5317172d26481ca9aeaafa950d15fba37de959af174d8556697a',1,'modbus_rtu.h']]],
+  ['modbus_5ffc_5fwrite_5fmultiple_5fregisters_15',['MODBUS_FC_WRITE_MULTIPLE_REGISTERS',['../modbus__rtu_8h.html#a4168fc2b8595a5317172d26481ca9aeaa93b552f25a906050d8a57685d0209379',1,'modbus_rtu.h']]],
+  ['modbus_5ffc_5fwrite_5fsingle_5fcoil_16',['MODBUS_FC_WRITE_SINGLE_COIL',['../modbus__rtu_8h.html#a4168fc2b8595a5317172d26481ca9aeaa1a2e569acc6e5cca6fcde91059fbb2d1',1,'modbus_rtu.h']]],
+  ['modbus_5ffc_5fwrite_5fsingle_5fregister_17',['MODBUS_FC_WRITE_SINGLE_REGISTER',['../modbus__rtu_8h.html#a4168fc2b8595a5317172d26481ca9aeaa0079caaa3364177967862ec5159e1382',1,'modbus_rtu.h']]]
+];

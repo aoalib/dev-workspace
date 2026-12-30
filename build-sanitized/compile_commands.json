@@ -1,0 +1,56 @@
+[
+{
+  "directory": "/home/kieran/Documents/development/build-sanitized/components/hw_device",
+  "command": "/usr/bin/cc  -I/home/kieran/Documents/development/components/hw_device/include -I/home/kieran/Documents/development/components/hw_device/src -g -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wformat=2 -Wundef -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles/hw_device.dir/src/hw_device.c.o -c /home/kieran/Documents/development/components/hw_device/src/hw_device.c",
+  "file": "/home/kieran/Documents/development/components/hw_device/src/hw_device.c",
+  "output": "components/hw_device/CMakeFiles/hw_device.dir/src/hw_device.c.o"
+},
+{
+  "directory": "/home/kieran/Documents/development/build-sanitized/components/hw_interface",
+  "command": "/usr/bin/cc  -I/home/kieran/Documents/development/components/hw_interface/include -I/home/kieran/Documents/development/components/hw_interface/interfaces/uart -I/home/kieran/Documents/development/components/hw_interface/interfaces/i2c -I/home/kieran/Documents/development/components/hw_interface/interfaces/gpio -I/home/kieran/Documents/development/components/hw_interface/interfaces/spi -I/home/kieran/Documents/development/components/hw_device/include -g -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wformat=2 -Wundef -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles/hw_interface.dir/interfaces/uart/hw_uart.c.o -c /home/kieran/Documents/development/components/hw_interface/interfaces/uart/hw_uart.c",
+  "file": "/home/kieran/Documents/development/components/hw_interface/interfaces/uart/hw_uart.c",
+  "output": "components/hw_interface/CMakeFiles/hw_interface.dir/interfaces/uart/hw_uart.c.o"
+},
+{
+  "directory": "/home/kieran/Documents/development/build-sanitized/components/hw_interface",
+  "command": "/usr/bin/cc  -I/home/kieran/Documents/development/components/hw_interface/include -I/home/kieran/Documents/development/components/hw_interface/interfaces/uart -I/home/kieran/Documents/development/components/hw_interface/interfaces/i2c -I/home/kieran/Documents/development/components/hw_interface/interfaces/gpio -I/home/kieran/Documents/development/components/hw_interface/interfaces/spi -I/home/kieran/Documents/development/components/hw_device/include -g -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wformat=2 -Wundef -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles/hw_interface.dir/interfaces/i2c/hw_i2c.c.o -c /home/kieran/Documents/development/components/hw_interface/interfaces/i2c/hw_i2c.c",
+  "file": "/home/kieran/Documents/development/components/hw_interface/interfaces/i2c/hw_i2c.c",
+  "output": "components/hw_interface/CMakeFiles/hw_interface.dir/interfaces/i2c/hw_i2c.c.o"
+},
+{
+  "directory": "/home/kieran/Documents/development/build-sanitized/components/hw_interface",
+  "command": "/usr/bin/cc  -I/home/kieran/Documents/development/components/hw_interface/include -I/home/kieran/Documents/development/components/hw_interface/interfaces/uart -I/home/kieran/Documents/development/components/hw_interface/interfaces/i2c -I/home/kieran/Documents/development/components/hw_interface/interfaces/gpio -I/home/kieran/Documents/development/components/hw_interface/interfaces/spi -I/home/kieran/Documents/development/components/hw_device/include -g -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wformat=2 -Wundef -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles/hw_interface.dir/interfaces/spi/hw_spi.c.o -c /home/kieran/Documents/development/components/hw_interface/interfaces/spi/hw_spi.c",
+  "file": "/home/kieran/Documents/development/components/hw_interface/interfaces/spi/hw_spi.c",
+  "output": "components/hw_interface/CMakeFiles/hw_interface.dir/interfaces/spi/hw_spi.c.o"
+},
+{
+  "directory": "/home/kieran/Documents/development/build-sanitized/components/hw_interface",
+  "command": "/usr/bin/cc  -I/home/kieran/Documents/development/components/hw_interface/include -I/home/kieran/Documents/development/components/hw_interface/interfaces/uart -I/home/kieran/Documents/development/components/hw_interface/interfaces/i2c -I/home/kieran/Documents/development/components/hw_interface/interfaces/gpio -I/home/kieran/Documents/development/components/hw_interface/interfaces/spi -I/home/kieran/Documents/development/components/hw_device/include -g -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wformat=2 -Wundef -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles/hw_interface.dir/interfaces/gpio/hw_gpio.c.o -c /home/kieran/Documents/development/components/hw_interface/interfaces/gpio/hw_gpio.c",
+  "file": "/home/kieran/Documents/development/components/hw_interface/interfaces/gpio/hw_gpio.c",
+  "output": "components/hw_interface/CMakeFiles/hw_interface.dir/interfaces/gpio/hw_gpio.c.o"
+},
+{
+  "directory": "/home/kieran/Documents/development/build-sanitized/tests",
+  "command": "/usr/bin/cc  -I/home/kieran/Documents/development/components/hw_device/include -g -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wformat=2 -Wundef -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles/test_hw_device.dir/unit/test_hw_device.c.o -c /home/kieran/Documents/development/tests/unit/test_hw_device.c",
+  "file": "/home/kieran/Documents/development/tests/unit/test_hw_device.c",
+  "output": "tests/CMakeFiles/test_hw_device.dir/unit/test_hw_device.c.o"
+},
+{
+  "directory": "/home/kieran/Documents/development/build-sanitized/tests",
+  "command": "/usr/bin/cc  -I/home/kieran/Documents/development/components/hw_interface/include -I/home/kieran/Documents/development/components/hw_interface/interfaces/uart -I/home/kieran/Documents/development/components/hw_interface/interfaces/i2c -I/home/kieran/Documents/development/components/hw_interface/interfaces/gpio -I/home/kieran/Documents/development/components/hw_interface/interfaces/spi -I/home/kieran/Documents/development/components/hw_device/include -g -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wformat=2 -Wundef -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles/test_hw_i2c.dir/unit/test_hw_i2c.c.o -c /home/kieran/Documents/development/tests/unit/test_hw_i2c.c",
+  "file": "/home/kieran/Documents/development/tests/unit/test_hw_i2c.c",
+  "output": "tests/CMakeFiles/test_hw_i2c.dir/unit/test_hw_i2c.c.o"
+},
+{
+  "directory": "/home/kieran/Documents/development/build-sanitized/tests",
+  "command": "/usr/bin/cc  -I/home/kieran/Documents/development/components/hw_interface/include -I/home/kieran/Documents/development/components/hw_interface/interfaces/uart -I/home/kieran/Documents/development/components/hw_interface/interfaces/i2c -I/home/kieran/Documents/development/components/hw_interface/interfaces/gpio -I/home/kieran/Documents/development/components/hw_interface/interfaces/spi -I/home/kieran/Documents/development/components/hw_device/include -g -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wformat=2 -Wundef -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles/test_hw_spi.dir/unit/test_hw_spi.c.o -c /home/kieran/Documents/development/tests/unit/test_hw_spi.c",
+  "file": "/home/kieran/Documents/development/tests/unit/test_hw_spi.c",
+  "output": "tests/CMakeFiles/test_hw_spi.dir/unit/test_hw_spi.c.o"
+},
+{
+  "directory": "/home/kieran/Documents/development/build-sanitized/tests",
+  "command": "/usr/bin/cc  -I/home/kieran/Documents/development/components/hw_interface/include -I/home/kieran/Documents/development/components/hw_interface/interfaces/uart -I/home/kieran/Documents/development/components/hw_interface/interfaces/i2c -I/home/kieran/Documents/development/components/hw_interface/interfaces/gpio -I/home/kieran/Documents/development/components/hw_interface/interfaces/spi -I/home/kieran/Documents/development/components/hw_device/include -g -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wformat=2 -Wundef -fsanitize=address,undefined -fno-omit-frame-pointer -o CMakeFiles/test_hw_uart.dir/unit/test_hw_uart.c.o -c /home/kieran/Documents/development/tests/unit/test_hw_uart.c",
+  "file": "/home/kieran/Documents/development/tests/unit/test_hw_uart.c",
+  "output": "tests/CMakeFiles/test_hw_uart.dir/unit/test_hw_uart.c.o"
+}
+]

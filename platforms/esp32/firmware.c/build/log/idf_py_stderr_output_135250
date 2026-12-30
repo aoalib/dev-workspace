@@ -1,0 +1,10 @@
+Command: ninja flash
+[1;33mWARNING:[0m Detected crystal freq 15.67 MHz is quite different to normalized freq 26 MHz. Unsupported crystal in use?
+[1;38;2;204;51;17mERROR:[0m A fatal error occurred: Failed to write to target RAM (result was 0107: Checksum error)
+[31mCMake Error at /home/kieran/Public/espressif/esp-idf/components/esptool_py/run_serial_tool.cmake:142 (message):
+  
+  /home/kieran/.espressif/python_env/idf6.3_py3.12_env/bin/python;-m;esptool;--chip;esp32
+  failed.
+
+
+[0m

@@ -1,0 +1,12 @@
+<map id="components/hw_device/include/hw_handle.h" name="components/hw_device/include/hw_handle.h">
+<area shape="rect" id="Node000001" title="Value handle used to refer to a registered device." alt="" coords="11,5,186,45"/>
+<area shape="rect" id="Node000002" href="$hw__device_8h.html" title="Static registry and lifecycle for hardware drivers." alt="" coords="11,181,186,221"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,58,64,94,61,113,64,133,74,158,87,180,82,183,69,160,59,134,55,113,59,93,75,56"/>
+<area shape="rect" id="Node000005" href="$hw__ops_8h.html" title="Driver operations table." alt="" coords="74,93,249,133"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="123,55,150,92,145,95,119,58"/>
+<area shape="rect" id="Node000003" href="$hw__device__internal_8h.html" title="Pool entry layout. Private to the framework." alt="" coords="5,269,192,309"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="101,235,101,269,96,269,96,235"/>
+<area shape="rect" id="Node000004" href="$hw__device_8c.html" title="Static device pool and lifecycle. API contract: hw_device.h." alt="" coords="11,357,186,397"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="101,323,101,357,96,357,96,323"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="141,146,115,183,110,180,137,143"/>
+</map>

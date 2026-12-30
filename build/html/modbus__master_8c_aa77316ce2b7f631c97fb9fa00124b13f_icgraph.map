@@ -1,0 +1,11 @@
+<map id="modbus_master_validate_response" name="modbus_master_validate_response">
+<area shape="rect" id="Node000001" title="Validate a Modbus RTU response." alt="" coords="216,101,403,141"/>
+<area shape="rect" id="Node000002" href="$modbus__master_8c.html#a4613e809ddf54eab24b754c3b0ad95da" title="Read coils from a Modbus slave." alt="" coords="5,5,168,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="252,98,167,60,138,48,140,43,169,55,254,93"/>
+<area shape="rect" id="Node000003" href="$modbus__master_8c.html#afc9f1c04d8127f1e6d41e9eb9cf3b841" title="Read the state of discrete inputs from a Modbus slave." alt="" coords="5,69,168,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="202,109,168,104,169,98,203,103"/>
+<area shape="rect" id="Node000004" href="$modbus__master_8c.html#a57c26d413998b7ac6a2ce845e363eec1" title="Read holding registers from a Modbus slave." alt="" coords="5,133,168,173"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="203,139,169,144,168,139,202,134"/>
+<area shape="rect" id="Node000005" href="$modbus__master_8c.html#a5234c710f6d6d409641dae3240597675" title="Read input registers from a Modbus slave." alt="" coords="5,197,168,237"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="254,150,169,188,140,200,138,195,167,183,252,145"/>
+</map>

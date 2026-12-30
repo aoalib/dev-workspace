@@ -1,0 +1,44 @@
+<map id="components/hw_device/include/hw_status.h" name="components/hw_device/include/hw_status.h">
+<area shape="rect" id="Node000001" title="Status codes shared by the framework and its drivers." alt="" coords="595,5,770,45"/>
+<area shape="rect" id="Node000002" href="$hw__device_8h.html" title="Static registry and lifecycle for hardware drivers." alt="" coords="11,181,186,221"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="582,37,449,57,376,74,306,96,273,114,240,136,142,184,140,179,237,131,270,109,304,91,375,69,448,52,581,32"/>
+<area shape="rect" id="Node000005" href="$hw__ops_8h.html" title="Driver operations table." alt="" coords="53,93,227,133"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="582,45,256,96,228,101,227,95,256,91,581,40"/>
+<area shape="rect" id="Node000006" href="$hw__gpio_8h.html" title=" " alt="" coords="318,93,511,133"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="612,52,474,96,473,91,610,47"/>
+<area shape="rect" id="Node000008" href="$rs485_8h.html" title="Generic half&#45;duplex RS485 transport interface." alt="" coords="427,181,599,221"/>
+<area shape="poly" id="edge23_Node000001_Node000008" title=" " alt="" coords="632,54,603,73,577,95,544,140,523,182,518,180,540,137,573,92,600,69,629,50"/>
+<area shape="rect" id="Node000009" href="$modbus__master_8h.html" title="Modbus RTU master interface." alt="" coords="1189,269,1374,324"/>
+<area shape="poly" id="edge19_Node000001_Node000009" title=" " alt="" coords="784,28,967,36,1179,49,1364,68,1430,79,1468,91,1506,118,1532,149,1540,166,1542,185,1538,204,1527,223,1496,253,1458,275,1416,288,1375,296,1374,290,1415,283,1456,270,1493,249,1523,220,1533,202,1537,184,1535,168,1528,152,1502,122,1465,96,1428,84,1363,73,1178,55,967,42,784,33"/>
+<area shape="rect" id="Node000012" href="$hw__i2c_8h.html" title=" " alt="" coords="802,93,993,133"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="743,48,851,91,849,96,741,53"/>
+<area shape="rect" id="Node000014" href="$hw__spi_8h.html" title=" " alt="" coords="1017,93,1207,133"/>
+<area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="784,44,1019,91,1018,96,783,49"/>
+<area shape="rect" id="Node000016" href="$hw__uart_8h.html" title="Generic UART interface. Line settings (baud, parity, stop bits) are the backend&#39;s job when it opens t..." alt="" coords="587,93,778,133"/>
+<area shape="poly" id="edge16_Node000001_Node000016" title=" " alt="" coords="685,59,685,93,680,93,680,59"/>
+<area shape="rect" id="Node000018" href="$modbus__rtu_8h.html" title="Generic Modbus RTU protocol definitions." alt="" coords="1231,93,1454,133"/>
+<area shape="poly" id="edge20_Node000001_Node000018" title=" " alt="" coords="784,36,1220,91,1231,92,1231,98,1220,96,783,41"/>
+<area shape="rect" id="Node000003" href="$hw__device__internal_8h.html" title="Pool entry layout. Private to the framework." alt="" coords="5,277,192,317"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="101,235,101,277,96,277,96,235"/>
+<area shape="rect" id="Node000004" href="$hw__device_8c.html" title="Static device pool and lifecycle. API contract: hw_device.h." alt="" coords="11,372,186,412"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="101,330,101,372,96,372,96,330"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="127,147,110,182,105,180,123,145"/>
+<area shape="rect" id="Node000007" href="$hw__gpio_8c.html" title=" " alt="" coords="211,181,403,221"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="382,144,332,183,329,179,378,140"/>
+<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="448,140,493,179,490,183,445,144"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="613,219,933,259,1189,285,1188,290,933,265,613,224"/>
+<area shape="rect" id="Node000011" href="$rs485_8c.html" title="Generic half&#45;duplex RS485 transport implementation." alt="" coords="427,277,599,317"/>
+<area shape="poly" id="edge11_Node000008_Node000011" title=" " alt="" coords="516,235,516,277,511,277,511,235"/>
+<area shape="rect" id="Node000010" href="$modbus__master_8c.html" title=" " alt="" coords="1171,372,1391,412"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="1284,338,1284,372,1279,372,1279,338"/>
+<area shape="rect" id="Node000013" href="$hw__i2c_8c.html" title=" " alt="" coords="838,181,1029,221"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="913,145,928,180,923,182,908,147"/>
+<area shape="rect" id="Node000015" href="$hw__spi_8c.html" title=" " alt="" coords="1053,181,1243,221"/>
+<area shape="poly" id="edge15_Node000014_Node000015" title=" " alt="" coords="1128,145,1142,180,1138,182,1123,147"/>
+<area shape="poly" id="edge18_Node000016_Node000008" title=" " alt="" coords="635,142,552,184,549,179,632,137"/>
+<area shape="rect" id="Node000017" href="$hw__uart_8c.html" title=" " alt="" coords="623,181,814,221"/>
+<area shape="poly" id="edge17_Node000016_Node000017" title=" " alt="" coords="698,145,713,180,708,182,693,147"/>
+<area shape="poly" id="edge21_Node000018_Node000009" title=" " alt="" coords="1327,146,1310,182,1297,228,1288,270,1283,268,1292,227,1306,180,1322,144"/>
+<area shape="rect" id="Node000019" href="$modbus__rtu_8c.html" title="Modbus RTU frame validation and CRC implementation." alt="" coords="1319,181,1513,221"/>
+<area shape="poly" id="edge22_Node000018_Node000019" title=" " alt="" coords="1370,142,1402,179,1398,183,1366,146"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="hw_device/include/hw_device.h" name="hw_device/include/hw_device.h">
+<area shape="rect" id="Node000001" title="Static registry and lifecycle for hardware drivers." alt="" coords="22,5,187,45"/>
+<area shape="rect" id="Node000002" href="$hw__device__internal_8h.html" title="Pool entry layout. Private to the framework." alt="" coords="11,93,198,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,59,107,93,102,93,102,59"/>
+<area shape="rect" id="Node000003" href="$hw__device_8c.html" title="Static device pool and lifecycle. API contract: hw_device.h." alt="" coords="5,181,204,207"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="107,147,107,181,102,181,102,147"/>
+</map>

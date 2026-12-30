@@ -1,0 +1,43 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "/home/kieran/Documents/development/platforms/esp32/firmware.c/build/CMakeFiles/bootloader"
+		},
+		{
+			"file" : "/home/kieran/Documents/development/platforms/esp32/firmware.c/build/CMakeFiles/bootloader.rule"
+		},
+		{
+			"file" : "/home/kieran/Documents/development/platforms/esp32/firmware.c/build/CMakeFiles/bootloader-complete.rule"
+		},
+		{
+			"file" : "/home/kieran/Documents/development/platforms/esp32/firmware.c/build/bootloader-prefix/src/bootloader-stamp/bootloader-build.rule"
+		},
+		{
+			"file" : "/home/kieran/Documents/development/platforms/esp32/firmware.c/build/bootloader-prefix/src/bootloader-stamp/bootloader-configure.rule"
+		},
+		{
+			"file" : "/home/kieran/Documents/development/platforms/esp32/firmware.c/build/bootloader-prefix/src/bootloader-stamp/bootloader-download.rule"
+		},
+		{
+			"file" : "/home/kieran/Documents/development/platforms/esp32/firmware.c/build/bootloader-prefix/src/bootloader-stamp/bootloader-install.rule"
+		},
+		{
+			"file" : "/home/kieran/Documents/development/platforms/esp32/firmware.c/build/bootloader-prefix/src/bootloader-stamp/bootloader-mkdir.rule"
+		},
+		{
+			"file" : "/home/kieran/Documents/development/platforms/esp32/firmware.c/build/bootloader-prefix/src/bootloader-stamp/bootloader-patch.rule"
+		},
+		{
+			"file" : "/home/kieran/Documents/development/platforms/esp32/firmware.c/build/bootloader-prefix/src/bootloader-stamp/bootloader-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"bootloader"
+		],
+		"name" : "bootloader"
+	}
+}

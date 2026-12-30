@@ -1,0 +1,11 @@
+Command: ninja all
+[0/1] Re-running CMake...
+-- Component directory /home/kieran/Documents/development/components/devices does not contain a CMakeLists.txt file. No component will be added
+-- Component directory /home/kieran/Documents/development/components/protocols does not contain a CMakeLists.txt file. No component will be added
+-- Component directory /home/kieran/Documents/development/components/transports does not contain a CMakeLists.txt file. No component will be added
+-- Minimal build - OFF
+-- esp-idf-configdep will be used for faster recompilation
+-- Compiler launcher chain: esp-idf-configdep
+-- git rev-parse returned 'fatal: not a git repository (or any of the parent directories): .git'
+-- Could not use 'git describe' to determine PROJECT_VER.
+-- Building ESP-IDF components for target esp32

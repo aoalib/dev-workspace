@@ -1,0 +1,20 @@
+<map id="hw_device/src/hw_device_internal.h" name="hw_device/src/hw_device_internal.h">
+<area shape="rect" id="Node000001" title="Pool entry layout. Private to the framework." alt="" coords="32,5,219,45"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,93,88,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,47,70,85,66,82,104,44"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="185,313,255,339"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="132,45,157,140,196,264,211,300,206,302,191,266,152,141,127,46"/>
+<area shape="rect" id="Node000004" href="$hw__device_8h.html" title="Static registry and lifecycle for hardware drivers." alt="" coords="214,93,317,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="160,43,234,84,231,89,158,48"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="260,120,231,171,215,205,204,240,204,271,212,300,206,301,198,272,199,240,210,203,226,168,255,117"/>
+<area shape="rect" id="Node000005" href="$hw__handle_8h.html" title="Value handle used to refer to a registered device." alt="" coords="213,240,317,265"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="268,119,268,226,263,226,263,119"/>
+<area shape="rect" id="Node000006" href="$hw__ops_8h.html" title="Driver operations table." alt="" coords="308,167,391,192"/>
+<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="281,117,327,155,323,160,277,121"/>
+<area shape="rect" id="Node000007" href="$hw__status_8h.html" title="Status codes shared by the framework and its drivers." alt="" coords="393,240,493,265"/>
+<area shape="poly" id="edge11_Node000004_Node000007" title=" " alt="" coords="314,116,361,135,384,148,405,165,426,195,439,226,434,228,421,197,401,168,381,153,358,140,312,121"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="260,267,237,303,232,300,256,264"/>
+<area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="352,193,348,228,342,248,331,267,303,293,269,311,267,307,300,289,327,264,337,246,343,227,347,192"/>
+<area shape="poly" id="edge9_Node000006_Node000005" title=" " alt="" coords="338,194,291,233,288,229,334,190"/>
+<area shape="poly" id="edge10_Node000006_Node000007" title=" " alt="" coords="366,190,418,229,415,234,363,194"/>
+</map>

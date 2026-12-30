@@ -1,0 +1,13 @@
+# Target labels
+ bootloader
+# Source files and their labels
+/home/kieran/Documents/development/platforms/esp32/firmware.c/build/CMakeFiles/bootloader
+/home/kieran/Documents/development/platforms/esp32/firmware.c/build/CMakeFiles/bootloader.rule
+/home/kieran/Documents/development/platforms/esp32/firmware.c/build/CMakeFiles/bootloader-complete.rule
+/home/kieran/Documents/development/platforms/esp32/firmware.c/build/bootloader-prefix/src/bootloader-stamp/bootloader-build.rule
+/home/kieran/Documents/development/platforms/esp32/firmware.c/build/bootloader-prefix/src/bootloader-stamp/bootloader-configure.rule
+/home/kieran/Documents/development/platforms/esp32/firmware.c/build/bootloader-prefix/src/bootloader-stamp/bootloader-download.rule
+/home/kieran/Documents/development/platforms/esp32/firmware.c/build/bootloader-prefix/src/bootloader-stamp/bootloader-install.rule
+/home/kieran/Documents/development/platforms/esp32/firmware.c/build/bootloader-prefix/src/bootloader-stamp/bootloader-mkdir.rule
+/home/kieran/Documents/development/platforms/esp32/firmware.c/build/bootloader-prefix/src/bootloader-stamp/bootloader-patch.rule
+/home/kieran/Documents/development/platforms/esp32/firmware.c/build/bootloader-prefix/src/bootloader-stamp/bootloader-update.rule

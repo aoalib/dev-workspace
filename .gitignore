@@ -1,0 +1,9 @@
+./.git
+./.cache
+
+./docs
+./build
+./build-sanitize
+
+# Platforms: ESP32, RP2040, STM32, LINUX
+./platforms/*/*/build

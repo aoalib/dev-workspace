@@ -1,0 +1,9 @@
+<map id="rs485_receive" name="rs485_receive">
+<area shape="rect" id="Node000001" title="Receive available data from the RS485 bus." alt="" coords="5,31,119,56"/>
+<area shape="rect" id="Node000002" href="$hw__uart_8c.html#acd8859721692e5f56ba2eaa512d937da" title="Receive available bytes from a UART." alt="" coords="171,5,281,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,32,156,26,157,31,119,37"/>
+<area shape="rect" id="Node000004" href="$rs485_8c.html#af4c9251c81acdb3ea06fb26c536919db" title="Validate an initialized RS485 transport." alt="" coords="167,55,285,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="119,49,153,54,153,59,118,54"/>
+<area shape="rect" id="Node000003" href="$hw__uart_8c.html#a933b7628cea5a5f0ca0ffec63748c654" title=" " alt="" coords="333,5,465,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="282,15,320,15,320,21,282,21"/>
+</map>

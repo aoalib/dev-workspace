@@ -1,0 +1,1199 @@
+#include <stdbool.h>
+#include <stdint.h>
+#include <string.h>
+
+#include "esp_log.h"
+#include "esp_rom_sys.h"
+#include "esp_timer.h"
+
+#include "hw_device.h"
+#include "hw_gpio.h"
+#include "hw_i2c.h"
+#include "hw_uart.h"
+
+#include "esp32_gpio.h"
+#include "esp32_i2c.h"
+#include "esp32_uart.h"
+
+#include "modbus_master.h"
+#include "modbus_rtu.h"
+#include "rs485.h"
+
+static const char *TAG = "main";
+
+static bool verify_device(const char *expected_name, hw_handle_t handle) {
+  const char *name = hw_device_get_name(handle);
+  hw_device_state_t state = hw_device_get_state(handle);
+
+  if (name == NULL) {
+    ESP_LOGE("device_pool", "%s: device not registered", expected_name);
+    return false;
+  }
+
+  if (state != HW_DEVICE_STATE_INITIALIZED) {
+    ESP_LOGE("device_pool", "%s: unexpected state %d", name, state);
+    return false;
+  }
+
+  ESP_LOGI("device_pool",
+           "Registered: name=%s slot=%u generation=%lu state=INITIALIZED", name,
+           handle.slot, (unsigned long)handle.generation);
+
+  return true;
+}
+
+/**
+ * @brief Get the current time in microseconds.
+ *
+ * @param context Unused callback context.
+ *
+ * @return Current time in microseconds.
+ */
+static uint64_t modbus_get_time_us(void *context) {
+  (void)context;
+  return (uint64_t)esp_timer_get_time();
+}
+
+/**
+ * @brief Delay execution for a specified duration.
+ *
+ * @param context Unused callback context.
+ * @param duration_us Delay duration in microseconds.
+ *
+ * @return None.
+ */
+static void modbus_delay_us(void *context, uint32_t duration_us) {
+  (void)context;
+  esp_rom_delay_us(duration_us);
+}
+
+/**
+ * @brief Mock UART state used for Modbus master testing.
+ */
+typedef struct {
+  uint8_t tx_buffer[256];
+  uint16_t tx_size;
+
+  uint8_t rx_buffer[256];
+  uint16_t rx_size;
+  uint16_t rx_offset;
+} mock_uart_t;
+
+/**
+ * @brief Capture data transmitted through the mock UART.
+ *
+ * @param context Pointer to the mock UART state.
+ * @param data Data to transmit.
+ * @param size Number of bytes to transmit.
+ *
+ * @return HW_OK on success, HW_NULLPTR for NULL arguments,
+ *         or HW_INVALID_ARG if the buffer is too small.
+ */
+static hw_status_t mock_uart_write(void *context, const uint8_t *data,
+                                   uint16_t size) {
+  mock_uart_t *mock = context;
+
+  if (mock == NULL || data == NULL) {
+    return HW_NULLPTR;
+  }
+
+  if (size == 0U || size > sizeof(mock->tx_buffer)) {
+    return HW_INVALID_ARG;
+  }
+
+  memcpy(mock->tx_buffer, data, size);
+  mock->tx_size = size;
+
+  return HW_OK;
+}
+
+/**
+ * @brief Read available data from the mock UART.
+ *
+ * @param context Pointer to the mock UART state.
+ * @param data Destination buffer.
+ * @param size Maximum number of bytes to read.
+ * @param received Number of bytes actually read.
+ *
+ * @return HW_OK on success, HW_NULLPTR for NULL arguments,
+ *         or HW_INVALID_ARG for a zero-sized request.
+ */
+static hw_status_t mock_uart_read(void *context, uint8_t *data, uint16_t size,
+                                  uint16_t *received) {
+  mock_uart_t *mock = context;
+
+  if (mock == NULL || data == NULL || received == NULL) {
+    return HW_NULLPTR;
+  }
+
+  *received = 0U;
+
+  if (size == 0U) {
+    return HW_INVALID_ARG;
+  }
+
+  uint16_t remaining = mock->rx_size - mock->rx_offset;
+  uint16_t count = (remaining < size) ? remaining : size;
+
+  if (count > 0U) {
+    memcpy(data, &mock->rx_buffer[mock->rx_offset], count);
+    mock->rx_offset += count;
+    *received = count;
+  }
+
+  return HW_OK;
+}
+
+/**
+ * @brief UART operations provided by the mock backend.
+ */
+static const hw_uart_ops_t mock_uart_ops = {
+    .write = mock_uart_write,
+    .read = mock_uart_read,
+};
+
+/**
+ * @brief Mock GPIO direction state for the RS485 transport.
+ */
+static hw_gpio_level_t mock_rs485_direction_level = HW_GPIO_LEVEL_LOW;
+
+/**
+ * @brief Configure a mock GPIO pin.
+ *
+ * @param[in] context Mock GPIO state.
+ * @param[in] pin GPIO pin number.
+ * @param[in] config GPIO configuration.
+ *
+ * @return HW_OK on success, or an error status.
+ */
+static hw_status_t mock_gpio_configure(void *context, uint32_t pin,
+                                       const hw_gpio_config_t *config) {
+  (void)pin;
+
+  if (context == NULL || config == NULL) {
+    return HW_NULLPTR;
+  }
+
+  return HW_OK;
+}
+
+/**
+ * @brief Set the level of a mock GPIO pin.
+ *
+ * @param[in,out] context Pointer to the mock GPIO level.
+ * @param[in] pin GPIO pin number.
+ * @param[in] level GPIO output level.
+ *
+ * @return HW_OK on success, or an error status.
+ */
+static hw_status_t mock_gpio_set_level(void *context, uint32_t pin,
+                                       hw_gpio_level_t level) {
+  (void)pin;
+
+  if (context == NULL) {
+    return HW_NULLPTR;
+  }
+
+  if (level != HW_GPIO_LEVEL_LOW && level != HW_GPIO_LEVEL_HIGH) {
+    return HW_INVALID_ARG;
+  }
+
+  *(hw_gpio_level_t *)context = level;
+
+  return HW_OK;
+}
+
+/**
+ * @brief Get the level of a mock GPIO pin.
+ *
+ * @param[in] context Pointer to the mock GPIO level.
+ * @param[in] pin GPIO pin number.
+ * @param[out] level Variable receiving the GPIO level.
+ *
+ * @return HW_OK on success, or an error status.
+ */
+static hw_status_t mock_gpio_get_level(void *context, uint32_t pin,
+                                       hw_gpio_level_t *level) {
+  (void)pin;
+
+  if (context == NULL || level == NULL) {
+    return HW_NULLPTR;
+  }
+
+  *level = *(hw_gpio_level_t *)context;
+
+  return HW_OK;
+}
+
+/**
+ * @brief GPIO operations provided by the mock backend.
+ */
+static const hw_gpio_ops_t mock_gpio_ops = {
+    .configure = mock_gpio_configure,
+    .set_level = mock_gpio_set_level,
+    .get_level = mock_gpio_get_level,
+};
+
+/**
+ * @brief Prepare a simulated Modbus holding-register response.
+ *
+ * @param mock Pointer to the mock UART state.
+ *
+ * @return HW_OK if the response was constructed successfully,
+ *         or the frame construction error.
+ */
+static hw_status_t mock_uart_prepare_response(mock_uart_t *mock) {
+  const uint8_t response[] = {
+      0x01,       /* Slave address */
+      0x03,       /* Read Holding Registers */
+      0x04,       /* Data byte count */
+      0x12, 0x34, /* Register 0 */
+      0xAB, 0xCD  /* Register 1 */
+  };
+
+  modbus_rtu_frame_t frame = {0};
+
+  if (mock == NULL) {
+    return HW_NULLPTR;
+  }
+
+  hw_status_t status =
+      modbus_rtu_build_frame(&frame, response, sizeof(response));
+
+  if (status != HW_OK) {
+    return status;
+  }
+
+  memcpy(mock->rx_buffer, frame.data, frame.size);
+  mock->rx_size = frame.size;
+  mock->rx_offset = 0U;
+
+  return HW_OK;
+}
+
+/**
+ * @brief Prepare a simulated Modbus exception response.
+ *
+ * @param mock Pointer to the mock UART state.
+ *
+ * @return HW_OK if the response was constructed successfully,
+ *         or the frame construction error.
+ */
+static hw_status_t mock_uart_prepare_exception(mock_uart_t *mock) {
+  const uint8_t response[] = {
+      0x01, /* Slave address */
+      0x83, /* Read Holding Registers exception */
+      0x02  /* Illegal Data Address */
+  };
+
+  modbus_rtu_frame_t frame = {0};
+
+  if (mock == NULL) {
+    return HW_NULLPTR;
+  }
+
+  hw_status_t status =
+      modbus_rtu_build_frame(&frame, response, sizeof(response));
+
+  if (status != HW_OK) {
+    return status;
+  }
+
+  memcpy(mock->rx_buffer, frame.data, frame.size);
+  mock->rx_size = frame.size;
+  mock->rx_offset = 0U;
+
+  return HW_OK;
+}
+
+/**
+ * @brief Prepare a simulated Modbus read-coils response.
+ *
+ * @param mock Pointer to the mock UART state.
+ *
+ * @return HW_OK if the response was constructed successfully,
+ *         or the frame construction error.
+ */
+static hw_status_t mock_uart_prepare_coils_response(mock_uart_t *mock) {
+  const uint8_t response[] = {
+      0x01, /* Slave address */
+      0x01, /* Read Coils */
+      0x01, /* Data byte count */
+      0x05  /* Coil states: 1, 0, 1, 0, 0, 0, 0, 0 */
+  };
+
+  if (mock == NULL) {
+    return HW_NULLPTR;
+  }
+
+  modbus_rtu_frame_t frame = {0};
+
+  hw_status_t status =
+      modbus_rtu_build_frame(&frame, response, sizeof(response));
+
+  if (status != HW_OK) {
+    return status;
+  }
+
+  memcpy(mock->rx_buffer, frame.data, frame.size);
+  mock->rx_size = frame.size;
+  mock->rx_offset = 0U;
+
+  return HW_OK;
+}
+
+/**
+ * @brief Prepare a simulated Modbus read-discrete-inputs response.
+ *
+ * @param mock Pointer to the mock UART state.
+ *
+ * @return HW_OK if the response was constructed successfully,
+ *         or the frame construction error.
+ */
+static hw_status_t
+mock_uart_prepare_discrete_inputs_response(mock_uart_t *mock) {
+  const uint8_t response[] = {
+      0x01, /* Slave address */
+      0x02, /* Read Discrete Inputs */
+      0x01, /* Data byte count */
+      0x0A  /* Input states: 0, 1, 0, 1, 0, 0, 0, 0 */
+  };
+
+  if (mock == NULL) {
+    return HW_NULLPTR;
+  }
+
+  modbus_rtu_frame_t frame = {0};
+
+  hw_status_t status =
+      modbus_rtu_build_frame(&frame, response, sizeof(response));
+
+  if (status != HW_OK) {
+    return status;
+  }
+
+  memcpy(mock->rx_buffer, frame.data, frame.size);
+  mock->rx_size = frame.size;
+  mock->rx_offset = 0U;
+
+  return HW_OK;
+}
+
+/**
+ * @brief Prepare a simulated Modbus input-register response.
+ *
+ * @param mock Pointer to the mock UART state.
+ *
+ * @return HW_OK if the response was constructed successfully,
+ *         or the frame construction error.
+ */
+static hw_status_t
+mock_uart_prepare_input_registers_response(mock_uart_t *mock) {
+  const uint8_t response[] = {
+      0x01,       /* Slave address */
+      0x04,       /* Read Input Registers */
+      0x04,       /* Data byte count */
+      0x56, 0x78, /* Register 0 */
+      0x9A, 0xBC  /* Register 1 */
+  };
+
+  if (mock == NULL) {
+    return HW_NULLPTR;
+  }
+
+  modbus_rtu_frame_t frame = {0};
+
+  hw_status_t status =
+      modbus_rtu_build_frame(&frame, response, sizeof(response));
+
+  if (status != HW_OK) {
+    return status;
+  }
+
+  memcpy(mock->rx_buffer, frame.data, frame.size);
+  mock->rx_size = frame.size;
+  mock->rx_offset = 0U;
+
+  return HW_OK;
+}
+
+static void test_modbus_rtu(void) {
+  const uint8_t request[] = {0x01, 0x03, 0x00, 0x00, 0x00, 0x0A};
+
+  const uint8_t expected[] = {0x01, 0x03, 0x00, 0x00, 0x00, 0x0A, 0xC5, 0xCD};
+
+  modbus_rtu_frame_t frame = {0};
+
+  hw_status_t status = modbus_rtu_build_frame(&frame, request, sizeof(request));
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "Frame construction failed: %d", status);
+    return;
+  }
+
+  if (frame.size != sizeof(expected)) {
+    ESP_LOGE(TAG, "Incorrect frame size: %u", frame.size);
+    return;
+  }
+
+  if (memcmp(frame.data, expected, sizeof(expected)) != 0) {
+    ESP_LOGE(TAG, "Frame contents do not match expected bytes");
+    return;
+  }
+
+  if (!modbus_rtu_validate_frame(&frame)) {
+    ESP_LOGE(TAG, "Frame CRC validation failed");
+    return;
+  }
+
+  ESP_LOGI(TAG, "Frame construction test passed");
+
+  frame.data[6] ^= 0x01;
+
+  if (modbus_rtu_validate_frame(&frame)) {
+    ESP_LOGE(TAG, "Corrupted frame was incorrectly accepted");
+    return;
+  }
+
+  ESP_LOGI(TAG, "CRC corruption test passed");
+}
+
+/**
+ * @brief Initialize hardware peripherals and run embedded component tests.
+ *
+ * Runs Modbus RTU and master tests using a mock RS485 backend, initializes
+ * ESP32 UART, I2C, and GPIO peripherals, and validates device registration,
+ * unregistration, re-registration, and stale-handle rejection.
+ *
+ * @return None.
+ */
+void app_main(void) {
+  hw_status_t status = HW_OK;
+
+  bool mock_rs485_initialized = false;
+  bool mock_master_initialized = false;
+  bool rs485_initialized = false;
+  bool modbus_master_initialized = false;
+
+  bool uart_registered = false;
+  bool i2c_registered = false;
+  bool gpio_registered = false;
+
+  mock_uart_t mock_uart = {0};
+  rs485_t mock_rs485 = {0};
+  modbus_master_t mock_master = {0};
+
+  esp32_uart_t uart = {0};
+  hw_handle_t i2c_device = {0};
+  hw_handle_t gpio_device = {0};
+
+  rs485_t rs485 = {0};
+  modbus_master_t modbus_master = {0};
+
+  /* ----------------------------------------
+   * Modbus RTU tests
+   * ---------------------------------------- */
+
+  test_modbus_rtu();
+
+  hw_interface_t mock_uart_interface = {
+      .type = HW_INTERFACE_TYPE_UART,
+      .ops = &mock_uart_ops,
+      .context = &mock_uart,
+  };
+
+  hw_interface_t mock_gpio_interface = {
+      .type = HW_INTERFACE_TYPE_GPIO,
+      .ops = &mock_gpio_ops,
+      .context = &mock_rs485_direction_level,
+  };
+
+  const rs485_config_t mock_rs485_config = {
+      .uart = &mock_uart_interface,
+      .gpio = &mock_gpio_interface,
+      .de_pin = 0,
+      .re_pin = 0,
+      .de_re_connected = true,
+  };
+
+  status = rs485_init(&mock_rs485, &mock_rs485_config);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "Mock RS485 initialization failed: %d", status);
+    return;
+  }
+
+  mock_rs485_initialized = true;
+
+  /* ----------------------------------------
+   * UART configuration
+   * ---------------------------------------- */
+
+  const esp32_uart_config_t uart_config = {
+      .port = UART_NUM_1,
+      .uart_config =
+          {
+              .baud_rate = 9600,
+              .data_bits = UART_DATA_8_BITS,
+              .parity = UART_PARITY_DISABLE,
+              .stop_bits = UART_STOP_BITS_1,
+              .flow_ctrl = UART_HW_FLOWCTRL_DISABLE,
+              .source_clk = UART_SCLK_DEFAULT,
+          },
+      .tx_pin = GPIO_NUM_17,
+      .rx_pin = GPIO_NUM_16,
+      .rx_buffer_size = 1024,
+      .tx_buffer_size = 1024,
+  };
+
+  status = esp32_uart_register("debug_uart", &uart_config, &uart);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "UART registration failed: %d", status);
+    return;
+  }
+
+  uart_registered = true;
+
+  status = hw_device_init(uart.device);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "UART initialization failed: %d", status);
+    esp32_uart_unregister(&uart);
+    return;
+  }
+
+  hw_interface_handle_t uart_interface = esp32_uart_get_interface(&uart);
+
+  if (uart_interface == NULL) {
+    ESP_LOGE(TAG, "Failed to retrieve UART interface");
+    esp32_uart_unregister(&uart);
+    return;
+  }
+
+  ESP_LOGI(TAG, "UART initialized");
+
+  /* ----------------------------------------
+   * I2C configuration
+   * ---------------------------------------- */
+
+  const esp32_i2c_config_t i2c_config = {
+      .port = I2C_NUM_0,
+      .sda_pin = GPIO_NUM_21,
+      .scl_pin = GPIO_NUM_22,
+      .clock_speed_hz = 100000,
+      .timeout_ms = 1000,
+      .glitch_ignore_cnt = 7,
+      .enable_internal_pullup = true,
+  };
+
+  status = esp32_i2c_register(&i2c_config, &i2c_device);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "I2C registration failed: %d", status);
+    esp32_uart_unregister(&uart);
+    return;
+  }
+
+  i2c_registered = true;
+
+  hw_interface_handle_t i2c_interface = esp32_i2c_get_interface(i2c_device);
+
+  if (i2c_interface == NULL) {
+    ESP_LOGE(TAG, "Failed to retrieve I2C interface");
+    esp32_i2c_unregister(i2c_device);
+    esp32_uart_unregister(&uart);
+    return;
+  }
+
+  ESP_LOGI(TAG, "I2C initialized");
+
+  /* ----------------------------------------
+   * GPIO configuration
+   * ---------------------------------------- */
+
+  status = esp32_gpio_register("esp32_gpio", &gpio_device);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "GPIO registration failed: %d", status);
+    esp32_i2c_unregister(i2c_device);
+    esp32_uart_unregister(&uart);
+    return;
+  }
+
+  gpio_registered = true;
+
+  status = hw_device_init(gpio_device);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "GPIO initialization failed: %d", status);
+    esp32_gpio_unregister(gpio_device);
+    esp32_i2c_unregister(i2c_device);
+    esp32_uart_unregister(&uart);
+    return;
+  }
+
+  hw_interface_handle_t gpio_interface = esp32_gpio_get_interface(gpio_device);
+
+  if (gpio_interface == NULL) {
+    ESP_LOGE(TAG, "Failed to retrieve GPIO interface");
+    esp32_gpio_unregister(gpio_device);
+    esp32_i2c_unregister(i2c_device);
+    esp32_uart_unregister(&uart);
+    return;
+  }
+
+  const hw_gpio_config_t gpio_config = {
+      .mode = HW_GPIO_MODE_OUTPUT,
+      .pull = HW_GPIO_PULL_NONE,
+      .initial_level = HW_GPIO_LEVEL_LOW,
+  };
+
+  ESP_LOGI(TAG, "GPIO initialized");
+
+  /* ----------------------------------------
+   * Modbus master mock transaction test
+   * ---------------------------------------- */
+
+  status = mock_uart_prepare_response(&mock_uart);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "Mock UART response preparation failed: %d", status);
+    return;
+  }
+
+  const modbus_master_config_t mock_config = {
+      .rs485 = &mock_rs485,
+      .baud_rate = 9600,
+      .response_timeout_ms = 1000,
+      .slave_address = 1,
+      .get_time_us = modbus_get_time_us,
+      .delay_us = modbus_delay_us,
+      .timing_context = NULL,
+  };
+
+  status = modbus_master_init(&mock_master, &mock_config);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "Mock Modbus master initialization failed: %d", status);
+    return;
+  }
+
+  mock_master_initialized = true;
+
+  uint16_t registers[2] = {0};
+
+  status =
+      modbus_master_read_holding_registers(&mock_master, 0x0000, 2, registers);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "Mock Modbus read failed: %d", status);
+    modbus_master_deinit(&mock_master);
+    return;
+  }
+
+  if (registers[0] != 0x1234 || registers[1] != 0xABCD) {
+    ESP_LOGE(TAG, "Unexpected register values: 0x%04X, 0x%04X", registers[0],
+             registers[1]);
+    modbus_master_deinit(&mock_master);
+    return;
+  }
+
+  ESP_LOGI(TAG, "Mock Modbus read test passed");
+  ESP_LOGI(TAG, "Register 0: 0x%04X", registers[0]);
+  ESP_LOGI(TAG, "Register 1: 0x%04X", registers[1]);
+
+  /* ----------------------------------------
+   * Modbus exception response test
+   * ---------------------------------------- */
+
+  status = mock_uart_prepare_exception(&mock_uart);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "Mock exception preparation failed: %d", status);
+    return;
+  }
+
+  status =
+      modbus_master_read_holding_registers(&mock_master, 0x0000, 2, registers);
+
+  if (status != HW_IOERR) {
+    ESP_LOGE(TAG, "Expected HW_IOERR for Modbus exception, got: %d", status);
+    modbus_master_deinit(&mock_master);
+    return;
+  }
+
+  if (modbus_master_get_last_exception(&mock_master) !=
+      MODBUS_EXCEPTION_ILLEGAL_DATA_ADDRESS) {
+    ESP_LOGE(TAG, "Incorrect Modbus exception code: %d",
+             modbus_master_get_last_exception(&mock_master));
+    modbus_master_deinit(&mock_master);
+    return;
+  }
+
+  ESP_LOGI(TAG, "Modbus exception response test passed");
+  ESP_LOGI(TAG, "Exception: Illegal Data Address (0x02)");
+
+  /* ----------------------------------------
+   * Modbus read coils test
+   * ---------------------------------------- */
+
+  status = mock_uart_prepare_coils_response(&mock_uart);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "Mock coils response preparation failed: %d", status);
+    modbus_master_deinit(&mock_master);
+    return;
+  }
+
+  uint8_t coils[8] = {0};
+
+  status = modbus_master_read_coils(&mock_master, 0x0000, 8, coils);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "Mock read coils failed: %d", status);
+    modbus_master_deinit(&mock_master);
+    return;
+  }
+
+  const uint8_t expected_coils[8] = {1, 0, 1, 0, 0, 0, 0, 0};
+
+  if (memcmp(coils, expected_coils, sizeof(expected_coils)) != 0) {
+    ESP_LOGE(TAG, "Unexpected coil values");
+    modbus_master_deinit(&mock_master);
+    return;
+  }
+
+  ESP_LOGI(TAG, "Mock Modbus read coils test passed");
+
+  for (uint8_t i = 0; i < 8; i++) {
+    ESP_LOGI(TAG, "Coil %u: %u", i, coils[i]);
+  }
+
+  /* ----------------------------------------
+   * Modbus read discrete inputs test
+   * ---------------------------------------- */
+
+  status = mock_uart_prepare_discrete_inputs_response(&mock_uart);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "Mock discrete inputs response preparation failed: %d",
+             status);
+    modbus_master_deinit(&mock_master);
+    return;
+  }
+
+  uint8_t inputs[8] = {0};
+
+  status = modbus_master_read_discrete_inputs(&mock_master, 0x0000, 8, inputs);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "Mock read discrete inputs failed: %d", status);
+    modbus_master_deinit(&mock_master);
+    return;
+  }
+
+  const uint8_t expected_inputs[8] = {0, 1, 0, 1, 0, 0, 0, 0};
+
+  if (memcmp(inputs, expected_inputs, sizeof(expected_inputs)) != 0) {
+    ESP_LOGE(TAG, "Unexpected discrete input values");
+    modbus_master_deinit(&mock_master);
+    return;
+  }
+
+  ESP_LOGI(TAG, "Mock Modbus read discrete inputs test passed");
+
+  for (uint8_t i = 0; i < 8; i++) {
+    ESP_LOGI(TAG, "Discrete input %u: %u", i, inputs[i]);
+  }
+
+  /* ----------------------------------------
+   * Modbus read input registers test
+   * ---------------------------------------- */
+
+  uint16_t input_registers[2] = {0};
+
+  status = mock_uart_prepare_input_registers_response(&mock_uart);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "Failed to prepare input-register response: %d", status);
+    return;
+  }
+
+  status = modbus_master_read_input_registers(&mock_master, 0x0000, 2,
+                                              input_registers);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "Modbus read input registers failed: %d", status);
+    return;
+  }
+
+  ESP_LOGI(TAG, "Mock Modbus read input registers test passed");
+
+  ESP_LOGI(TAG, "Input register 0: 0x%04X", input_registers[0]);
+  ESP_LOGI(TAG, "Input register 1: 0x%04X", input_registers[1]);
+
+  status = modbus_master_deinit(&mock_master);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "Mock Modbus master deinitialization failed: %d", status);
+    return;
+  }
+
+  mock_master_initialized = false;
+
+  status = rs485_deinit(&mock_rs485);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "Mock RS485 deinitialization failed: %d", status);
+    goto cleanup;
+  }
+
+  mock_rs485_initialized = false;
+
+  /* ----------------------------------------
+   * Modbus master initialization test
+   * ---------------------------------------- */
+
+  const rs485_config_t rs485_config = {
+      .uart = uart_interface,
+      .gpio = gpio_interface,
+      .de_pin = GPIO_NUM_25,
+      .re_pin = GPIO_NUM_25,
+      .de_re_connected = true,
+  };
+
+  status = rs485_init(&rs485, &rs485_config);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "RS485 initialization failed: %d", status);
+    return;
+  }
+
+  rs485_initialized = true;
+
+  const modbus_master_config_t modbus_config = {
+      .rs485 = &rs485,
+      .baud_rate = 9600,
+      .response_timeout_ms = 1000,
+      .slave_address = 1,
+      .get_time_us = modbus_get_time_us,
+      .delay_us = modbus_delay_us,
+      .timing_context = NULL,
+  };
+
+  status = modbus_master_init(&modbus_master, &modbus_config);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "Modbus master initialization failed: %d", status);
+    return;
+  }
+
+  modbus_master_initialized = true;
+
+  if (modbus_master_get_last_exception(&modbus_master) !=
+      MODBUS_EXCEPTION_NONE) {
+    ESP_LOGE(TAG, "Unexpected Modbus exception state");
+    return;
+  }
+
+  ESP_LOGI(TAG, "Modbus master initialization test passed");
+  ESP_LOGI(TAG, "Modbus exception state test passed");
+
+  status = modbus_master_deinit(&modbus_master);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "Modbus master deinitialization failed: %d", status);
+    return;
+  }
+
+  modbus_master_initialized = false;
+
+  status = rs485_deinit(&rs485);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "RS485 deinitialization failed: %d", status);
+    return;
+  }
+
+  rs485_initialized = false;
+
+  /* ----------------------------------------
+   * Device pool checks
+   * ---------------------------------------- */
+
+  ESP_LOGI(TAG, "Checking device pool...");
+
+  bool uart_verified = verify_device("debug_uart", uart.device);
+  bool i2c_verified = verify_device("i2c_master", i2c_device);
+  bool gpio_verified = verify_device("esp32_gpio", gpio_device);
+
+  if (!uart_verified || !i2c_verified || !gpio_verified) {
+    ESP_LOGE(TAG, "Device pool verification failed");
+    return;
+  }
+
+  ESP_LOGI(TAG, "All peripherals registered and initialized");
+  ESP_LOGI(TAG, "Device pool verification successful");
+
+  /* ----------------------------------------
+   * UART usage
+   * ---------------------------------------- */
+
+  const char message[] = "ESP32 UART is working\r\n";
+
+  status = hw_uart_write(uart_interface, (const uint8_t *)message,
+                         sizeof(message) - 1);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "UART write failed: %d", status);
+  } else {
+    ESP_LOGI(TAG, "UART message transmitted successfully");
+  }
+
+  /* ----------------------------------------
+   * I2C usage
+   * ---------------------------------------- */
+
+  /*
+   * The I2C interface is ready for device
+   * transactions. The ADS1115 is not connected
+   * yet, so no slave transaction is performed.
+   */
+
+  ESP_LOGI(TAG, "I2C interface ready");
+
+  /* ----------------------------------------
+   * GPIO usage
+   * ---------------------------------------- */
+
+  /* Set GPIO25 HIGH */
+
+  status = hw_gpio_set_level(gpio_interface, GPIO_NUM_25, HW_GPIO_LEVEL_HIGH);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "Failed to set GPIO25 HIGH: %d", status);
+  }
+
+  /* Read GPIO25 */
+
+  hw_gpio_level_t gpio_level;
+
+  status = hw_gpio_get_level(gpio_interface, GPIO_NUM_25, &gpio_level);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "Failed to read GPIO25: %d", status);
+  } else {
+    ESP_LOGI(TAG, "GPIO25 level: %s",
+             gpio_level == HW_GPIO_LEVEL_HIGH ? "HIGH" : "LOW");
+  }
+
+  /* Set GPIO25 LOW */
+
+  status = hw_gpio_set_level(gpio_interface, GPIO_NUM_25, HW_GPIO_LEVEL_LOW);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "Failed to set GPIO25 LOW: %d", status);
+  }
+
+  /* ----------------------------------------
+   * Unregister test
+   * ---------------------------------------- */
+
+  ESP_LOGI(TAG, "Testing device unregistration...");
+
+  /* Preserve handles for stale-handle testing */
+
+  const hw_handle_t stale_uart_handle = uart.device;
+  const hw_handle_t stale_i2c_handle = i2c_device;
+  const hw_handle_t stale_gpio_handle = gpio_device;
+
+  /* Unregister I2C */
+
+  status = esp32_i2c_unregister(i2c_device);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "I2C unregistration failed: %d", status);
+    return;
+  }
+
+  i2c_registered = false;
+
+  /* Unregister UART */
+
+  status = esp32_uart_unregister(&uart);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "UART unregistration failed: %d", status);
+    return;
+  }
+
+  uart_registered = false;
+
+  /* Unregister GPIO */
+
+  status = esp32_gpio_unregister(gpio_device);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "GPIO unregistration failed: %d", status);
+    return;
+  }
+
+  gpio_registered = false;
+
+  ESP_LOGI(TAG, "All devices successfully unregistered");
+
+  /* ----------------------------------------
+   * Re-registration test
+   * ---------------------------------------- */
+
+  ESP_LOGI(TAG, "Testing device re-registration...");
+
+  /* Register UART again */
+  uart = (esp32_uart_t){0};
+
+  status = esp32_uart_register("debug_uart", &uart_config, &uart);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "UART re-registration failed: %d", status);
+    return;
+  }
+
+  status = hw_device_init(uart.device);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "UART re-initialization failed: %d", status);
+    esp32_uart_unregister(&uart);
+    return;
+  }
+
+  /* Register I2C again */
+  status = esp32_i2c_register(&i2c_config, &i2c_device);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "I2C re-registration failed: %d", status);
+    esp32_uart_unregister(&uart);
+    return;
+  }
+
+  /* Register GPIO again */
+
+  status = esp32_gpio_register("esp32_gpio", &gpio_device);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "GPIO re-registration failed: %d", status);
+    esp32_i2c_unregister(i2c_device);
+    esp32_uart_unregister(&uart);
+    return;
+  }
+
+  status = hw_device_init(gpio_device);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "GPIO re-initialization failed: %d", status);
+    esp32_gpio_unregister(gpio_device);
+    esp32_i2c_unregister(i2c_device);
+    esp32_uart_unregister(&uart);
+    return;
+  }
+
+  /* Refresh interface handles */
+
+  uart_interface = esp32_uart_get_interface(&uart);
+  i2c_interface = esp32_i2c_get_interface(i2c_device);
+  gpio_interface = esp32_gpio_get_interface(gpio_device);
+
+  if (uart_interface == NULL || i2c_interface == NULL ||
+      gpio_interface == NULL) {
+    ESP_LOGE(TAG, "Failed to retrieve re-registered interfaces");
+    esp32_gpio_unregister(gpio_device);
+    esp32_i2c_unregister(i2c_device);
+    esp32_uart_unregister(&uart);
+    return;
+  }
+
+  /* Reconfigure GPIO25 after re-initialization */
+
+  status = hw_gpio_configure(gpio_interface, GPIO_NUM_25, &gpio_config);
+
+  if (status != HW_OK) {
+    ESP_LOGE(TAG, "GPIO reconfiguration failed: %d", status);
+    esp32_gpio_unregister(gpio_device);
+    esp32_i2c_unregister(i2c_device);
+    esp32_uart_unregister(&uart);
+    return;
+  }
+
+  ESP_LOGI(TAG, "All peripherals successfully re-registered");
+
+  /* ----------------------------------------
+   * Stale handle validation
+   * ---------------------------------------- */
+
+  ESP_LOGI(TAG, "Testing stale handle rejection...");
+
+  /* Attempt to initialize using the old UART handle */
+  hw_status_t stale_uart_status = hw_device_init(stale_uart_handle);
+
+  if (stale_uart_status == HW_OK) {
+    ESP_LOGE(TAG, "Stale UART handle was incorrectly accepted");
+    goto cleanup;
+  }
+
+  ESP_LOGI(TAG, "Stale UART handle rejected: status=%d", stale_uart_status);
+
+  /* Attempt to initialize using the old I2C handle */
+  hw_status_t stale_i2c_status = hw_device_init(stale_i2c_handle);
+
+  if (stale_i2c_status == HW_OK) {
+    ESP_LOGE(TAG, "Stale I2C handle was incorrectly accepted");
+    goto cleanup;
+  }
+
+  ESP_LOGI(TAG, "Stale I2C handle rejected: status=%d", stale_i2c_status);
+
+  hw_status_t stale_gpio_status = hw_device_init(stale_gpio_handle);
+
+  if (stale_gpio_status == HW_OK) {
+    ESP_LOGE(TAG, "Stale GPIO handle was incorrectly accepted");
+    goto cleanup;
+  }
+
+  ESP_LOGI(TAG, "Stale GPIO handle rejected: status=%d", stale_gpio_status);
+
+  ESP_LOGI(TAG, "Stale handle validation successful");
+
+  /* ----------------------------------------
+   * Verify device pool again
+   * ---------------------------------------- */
+
+  ESP_LOGI(TAG, "Checking device pool after re-registration...");
+
+  uart_registered = verify_device("debug_uart", uart.device);
+  i2c_registered = verify_device("i2c_master", i2c_device);
+  gpio_registered = verify_device("esp32_gpio", gpio_device);
+
+  if (!uart_registered || !i2c_registered || !gpio_registered) {
+    ESP_LOGE(TAG, "Device pool verification failed");
+
+    esp32_gpio_unregister(gpio_device);
+    esp32_i2c_unregister(i2c_device);
+    esp32_uart_unregister(&uart);
+
+    return;
+  }
+
+  ESP_LOGI(TAG, "All peripherals successfully re-registered");
+  ESP_LOGI(TAG, "Device pool verification successful");
+
+  /* ----------------------------------------
+   * Final cleanup
+   * ---------------------------------------- */
+
+cleanup:
+  esp32_gpio_unregister(gpio_device);
+  esp32_i2c_unregister(i2c_device);
+  esp32_uart_unregister(&uart);
+
+  ESP_LOGI(TAG, "All peripherals deinitialized");
+}

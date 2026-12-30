@@ -1,0 +1,1 @@
+/usr/bin/cc -g CMakeFiles/test_hw_i2c.dir/unit/test_hw_i2c.c.o -o test_hw_i2c  ../components/hw_interface/libhw_interface.a ../components/hw_device/libhw_device.a 

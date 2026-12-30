@@ -1,0 +1,101 @@
+Start testing: Dec 30 15:00 SAST
+----------------------------------------------------------
+1/4 Testing: hw_device
+1/4 Test: hw_device
+Command: "/home/kieran/Documents/development/build/tests/test_hw_device"
+Directory: /home/kieran/Documents/development/build/tests
+"hw_device" start time: Dec 30 15:00 SAST
+Output:
+----------------------------------------------------------
+HW Device Framework Tests
+-------------------------
+PASS: test_lifecycle
+PASS: test_invalid_arguments
+PASS: test_init_error_propagation
+PASS: test_deinit_error_propagation
+PASS: test_io_error_propagation
+PASS: test_state_machine
+PASS: test_unregister_initialized_device
+PASS: test_unsupported_operations
+PASS: test_context_isolation
+PASS: test_stale_handle
+PASS: test_forged_handle
+PASS: test_pool_capacity
+-------------------------
+All tests passed.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"hw_device" end time: Dec 30 15:00 SAST
+"hw_device" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/4 Testing: hw_i2c
+2/4 Test: hw_i2c
+Command: "/home/kieran/Documents/development/build/tests/test_hw_i2c"
+Directory: /home/kieran/Documents/development/build/tests
+"hw_i2c" start time: Dec 30 15:00 SAST
+Output:
+----------------------------------------------------------
+PASS: test_i2c_write
+PASS: test_i2c_read
+PASS: test_i2c_write_read
+PASS: test_i2c_error_propagation
+PASS: test_i2c_invalid_arguments
+PASS: test_i2c_invalid_interface
+PASS: test_write_read_validation
+
+All I2C tests passed.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"hw_i2c" end time: Dec 30 15:00 SAST
+"hw_i2c" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/4 Testing: hw_spi
+3/4 Test: hw_spi
+Command: "/home/kieran/Documents/development/build/tests/test_hw_spi"
+Directory: /home/kieran/Documents/development/build/tests
+"hw_spi" start time: Dec 30 15:00 SAST
+Output:
+----------------------------------------------------------
+PASS: test_spi_transfer_directions
+PASS: test_spi_error_propagation
+PASS: test_spi_invalid_arguments
+PASS: test_spi_invalid_interface
+
+All SPI tests passed.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"hw_spi" end time: Dec 30 15:00 SAST
+"hw_spi" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/4 Testing: hw_uart
+4/4 Test: hw_uart
+Command: "/home/kieran/Documents/development/build/tests/test_hw_uart"
+Directory: /home/kieran/Documents/development/build/tests
+"hw_uart" start time: Dec 30 15:00 SAST
+Output:
+----------------------------------------------------------
+PASS: test_uart_write
+PASS: test_uart_read
+PASS: test_uart_error_propagation
+PASS: test_uart_invalid_arguments
+PASS: test_uart_invalid_interface
+
+All UART tests passed.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"hw_uart" end time: Dec 30 15:00 SAST
+"hw_uart" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 30 15:00 SAST

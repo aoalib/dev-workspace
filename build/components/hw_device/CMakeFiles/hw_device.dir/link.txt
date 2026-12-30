@@ -1,0 +1,2 @@
+/usr/bin/ar qc libhw_device.a CMakeFiles/hw_device.dir/src/hw_device.c.o
+/usr/bin/ranlib libhw_device.a

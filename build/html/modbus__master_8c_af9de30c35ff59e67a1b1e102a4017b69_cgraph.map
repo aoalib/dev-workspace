@@ -1,0 +1,20 @@
+<map id="modbus_master_transmit" name="modbus_master_transmit">
+<area shape="rect" id="Node000001" title="Transmit a Modbus RTU frame through the RS485 transport." alt="" coords="5,80,195,105"/>
+<area shape="rect" id="Node000002" href="$rs485_8c.html#aa5be46613b989d91585163623ada3f8f" title="Transmit data over the RS485 bus." alt="" coords="243,80,363,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="195,90,229,90,229,95,195,95"/>
+<area shape="rect" id="Node000003" href="$hw__uart_8c.html#afa678d12c93d54c541dee39e176addb6" title=" " alt="" coords="449,5,563,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="326,77,410,40,435,32,436,37,412,44,329,82"/>
+<area shape="rect" id="Node000005" href="$rs485_8c.html#a4826421b93b05b3c966bf5dc5a185a66" title="Set the RS485 transceiver to receive mode." alt="" coords="414,55,598,80"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="363,83,400,78,401,83,363,88"/>
+<area shape="rect" id="Node000008" href="$rs485_8c.html#ac25902e33d5d2690b365de4a2beffac0" title="Set the RS485 transceiver to transmit mode." alt="" coords="411,104,601,129"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="363,97,398,101,397,106,363,102"/>
+<area shape="rect" id="Node000009" href="$rs485_8c.html#af4c9251c81acdb3ea06fb26c536919db" title="Validate an initialized RS485 transport." alt="" coords="447,153,565,179"/>
+<area shape="poly" id="edge9_Node000002_Node000009" title=" " alt="" coords="330,103,412,138,439,147,437,152,410,143,328,108"/>
+<area shape="rect" id="Node000004" href="$hw__uart_8c.html#a933b7628cea5a5f0ca0ffec63748c654" title=" " alt="" coords="655,5,787,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="564,15,641,15,641,21,564,21"/>
+<area shape="rect" id="Node000006" href="$hw__gpio_8c.html#ac3fec7b24b0b21c9f4de17e489db25f9" title=" " alt="" coords="649,79,792,104"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="599,75,636,79,635,84,598,80"/>
+<area shape="rect" id="Node000007" href="$hw__gpio_8c.html#abd32fcd35d43c88ff813ac2a0caf4f14" title=" " alt="" coords="840,79,980,104"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="792,89,826,89,826,94,792,94"/>
+<area shape="poly" id="edge8_Node000008_Node000006" title=" " alt="" coords="601,103,635,99,636,104,602,108"/>
+</map>

@@ -1,0 +1,25 @@
+<map id="components/hw_device/src/hw_device.c" name="components/hw_device/src/hw_device.c">
+<area shape="rect" id="Node000001" title="Static device pool and lifecycle. API contract: hw_device.h." alt="" coords="30,5,205,45"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,93,80,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,47,65,85,61,81,97,44"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="183,387,254,412"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="120,46,120,178,120,254,127,291,146,324,170,353,194,376,190,380,166,357,141,327,122,293,115,254,115,178,115,46"/>
+<area shape="rect" id="Node000004" href="$hw__device__internal_8h.html" title="Pool entry layout. Private to the framework." alt="" coords="161,93,321,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="149,43,213,84,210,88,146,48"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="230,121,211,141,196,168,189,195,186,224,189,281,199,333,212,373,207,375,194,334,183,282,180,223,183,194,191,166,207,138,226,117"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="205,167,288,192"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="245,119,247,153,242,153,240,119"/>
+<area shape="rect" id="Node000006" href="$hw__device_8h.html" title="Static registry and lifecycle for hardware drivers." alt="" coords="313,167,415,192"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="262,116,334,157,331,162,260,121"/>
+<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="352,194,300,243,271,277,246,315,234,344,226,374,221,372,229,343,242,312,267,274,297,240,348,190"/>
+<area shape="rect" id="Node000007" href="$hw__handle_8h.html" title="Value handle used to refer to a registered device." alt="" coords="256,313,360,339"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="362,193,320,301,315,300,357,191"/>
+<area shape="rect" id="Node000008" href="$hw__ops_8h.html" title="Driver operations table." alt="" coords="353,240,436,265"/>
+<area shape="poly" id="edge10_Node000006_Node000008" title=" " alt="" coords="372,191,387,227,382,229,367,193"/>
+<area shape="rect" id="Node000009" href="$hw__status_8h.html" title="Status codes shared by the framework and its drivers." alt="" coords="435,313,535,339"/>
+<area shape="poly" id="edge14_Node000006_Node000009" title=" " alt="" coords="388,190,420,210,450,238,469,269,481,299,476,301,464,271,446,242,416,214,385,194"/>
+<area shape="poly" id="edge9_Node000007_Node000003" title=" " alt="" coords="295,341,246,380,242,376,292,337"/>
+<area shape="poly" id="edge11_Node000008_Node000003" title=" " alt="" coords="397,266,393,301,386,322,374,340,351,361,324,376,269,393,267,388,321,371,348,356,370,337,381,320,388,300,392,265"/>
+<area shape="poly" id="edge12_Node000008_Node000007" title=" " alt="" coords="382,267,334,307,331,302,379,263"/>
+<area shape="poly" id="edge13_Node000008_Node000009" title=" " alt="" coords="411,263,461,302,458,307,408,267"/>
+</map>

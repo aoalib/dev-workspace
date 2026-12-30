@@ -1,0 +1,12 @@
+<map id="rs485_init" name="rs485_init">
+<area shape="rect" id="Node000001" title="Initialize an RS485 transport." alt="" coords="5,29,92,55"/>
+<area shape="rect" id="Node000002" href="$hw__gpio_8c.html#a8d7a65b1d9e947a32d6f008bf9383c5d" title=" " alt="" coords="372,5,515,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,37,358,20,358,26,92,42"/>
+<area shape="rect" id="Node000004" href="$rs485_8c.html#a4826421b93b05b3c966bf5dc5a185a66" title="Set the RS485 transceiver to receive mode." alt="" coords="140,55,324,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="93,45,127,50,126,55,92,51"/>
+<area shape="rect" id="Node000003" href="$hw__gpio_8c.html#abd32fcd35d43c88ff813ac2a0caf4f14" title=" " alt="" coords="563,31,703,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="515,25,549,30,549,35,514,30"/>
+<area shape="rect" id="Node000005" href="$hw__gpio_8c.html#ac3fec7b24b0b21c9f4de17e489db25f9" title=" " alt="" coords="372,55,515,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="324,65,358,65,358,70,324,70"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="514,56,549,51,549,57,515,61"/>
+</map>

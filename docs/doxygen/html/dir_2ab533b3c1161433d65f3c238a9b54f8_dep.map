@@ -1,0 +1,26 @@
+<map id="hw_interface/interfaces" name="hw_interface/interfaces">
+<area shape="rect" id="node1" href="dir_8c69fc5bbfe8c847eed42ce811e98a13.html" title="include" alt="" coords="128,136,197,161"/>
+<area shape="rect" id="node3" href="dir_e922d98cf6d7e4f0be4c39952efc7656.html" title="gpio" alt="" coords="241,63,292,88"/>
+<area shape="poly" id="edge2" href="dir_000002_000008.html" alt="" coords="251,90,193,130,190,126,248,86"/>
+<area shape="rect" id="edge2-headlabel" href="dir_000002_000008.html" title="1" alt="" coords="195,125,204,140"/>
+<area shape="rect" id="node7" href="dir_10d314f255ddcd8a45fd482a49f8c448.html" title="hw_device" alt="" coords="436,136,527,161"/>
+<area shape="poly" id="edge1" href="dir_000002_000003.html" alt="" coords="286,86,306,96,423,130,422,135,304,101,283,91"/>
+<area shape="rect" id="edge1-headlabel" href="dir_000002_000003.html" title="1" alt="" coords="416,116,425,131"/>
+<area shape="rect" id="node4" href="dir_f2c08dc4c222595c36c44f2b0acebf55.html" title="i2c" alt="" coords="175,63,217,88"/>
+<area shape="poly" id="edge4" href="dir_000005_000008.html" alt="" coords="193,89,176,125,171,123,188,87"/>
+<area shape="rect" id="edge4-headlabel" href="dir_000005_000008.html" title="1" alt="" coords="179,116,188,130"/>
+<area shape="poly" id="edge3" href="dir_000005_000003.html" alt="" coords="212,86,230,96,282,113,325,120,368,124,423,132,422,137,368,130,324,126,281,118,228,101,210,91"/>
+<area shape="rect" id="edge3-headlabel" href="dir_000005_000003.html" title="1" alt="" coords="415,118,424,133"/>
+<area shape="rect" id="node5" href="dir_44ba04c0a976ec01a28fb4a7f5ebeff2.html" title="spi" alt="" coords="110,63,151,88"/>
+<area shape="poly" id="edge6" href="dir_000015_000008.html" alt="" coords="138,87,154,123,150,125,134,89"/>
+<area shape="rect" id="edge6-headlabel" href="dir_000015_000008.html" title="1" alt="" coords="153,109,162,123"/>
+<area shape="poly" id="edge5" href="dir_000015_000003.html" alt="" coords="146,86,165,96,235,116,292,122,350,124,422,132,422,137,350,130,291,128,234,122,163,101,144,90"/>
+<area shape="rect" id="edge5-headlabel" href="dir_000015_000003.html" title="1" alt="" coords="414,118,424,133"/>
+<area shape="rect" id="node6" href="dir_8fbf77cfbe7a05ea8b4e6cb4ffb368dc.html" title="uart" alt="" coords="37,63,85,88"/>
+<area shape="poly" id="edge8" href="dir_000021_000008.html" alt="" coords="79,86,136,126,133,130,76,90"/>
+<area shape="rect" id="edge8-headlabel" href="dir_000021_000008.html" title="1" alt="" coords="131,111,141,126"/>
+<area shape="poly" id="edge7" href="dir_000021_000003.html" alt="" coords="79,86,100,96,147,110,187,118,259,123,332,124,422,132,422,137,331,129,259,128,187,123,145,115,98,101,76,90"/>
+<area shape="rect" id="edge7-headlabel" href="dir_000021_000003.html" title="1" alt="" coords="414,118,424,133"/>
+<area shape="rect" id="clust2" href="dir_2ab533b3c1161433d65f3c238a9b54f8.html" alt="" coords="27,52,415,99"/>
+<area shape="rect" id="clust1" href="dir_ea08db1d86dac5aab9346ace01fcdc24.html" title="hw_interface" alt="" coords="16,16,425,172"/>
+</map>

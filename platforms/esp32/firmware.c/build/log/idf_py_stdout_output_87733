@@ -1,0 +1,28 @@
+Command: ninja all
+[1/9] Building C object esp-idf/modbus/CMakeFiles/__idf_modbus.dir/src/modbus_master.c.obj
+/home/kieran/Documents/development/components/protocols/modbus/src/modbus_master.c:106:20: warning: 'modbus_master_validate_response' defined but not used [-Wunused-function]
+  106 | static hw_status_t modbus_master_validate_response(
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/kieran/Documents/development/components/protocols/modbus/src/modbus_master.c:47:20: warning: 'modbus_master_receive' defined but not used [-Wunused-function]
+   47 | static hw_status_t modbus_master_receive(modbus_master_t *master,
+      |                    ^~~~~~~~~~~~~~~~~~~~~
+/home/kieran/Documents/development/components/protocols/modbus/src/modbus_master.c:24:20: warning: 'modbus_master_transmit' defined but not used [-Wunused-function]
+   24 | static hw_status_t modbus_master_transmit(modbus_master_t *master,
+      |                    ^~~~~~~~~~~~~~~~~~~~~~
+[2/9] Linking C static library esp-idf/modbus/libmodbus.a
+[3/9] Performing build step for 'bootloader'
+[1/1] cd /home/kieran/Documents/development/platforms/esp32/firmware.c/build/bootloader && /home/kieran/.espressif/python_env/idf6.3_py3.12_env/bin/python /home/kieran/Public/espressif/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 /home/kieran/Documents/development/platforms/esp32/firmware.c/build/bootloader/bootloader.bin
+Bootloader binary size 0x65c0 bytes. 0xa40 bytes (9%) free.
+[4/9] No install step for 'bootloader'
+[5/9] Completed 'bootloader'
+[6/9] Generating esp-idf/esp_system/ld/sections.ld
+Skipping linker script generation, section names unchanged
+[7/9] Linking CXX executable firmware.elf
+[8/9] Generating binary image from built executable
+esptool v5.7.0
+Creating ESP32 image...
+Merged 3 ELF sections.
+Successfully created ESP32 image.
+Generated /home/kieran/Documents/development/platforms/esp32/firmware.c/build/firmware.bin
+[9/9] cd /home/kieran/Documents/development/platforms/esp32/firmware.c/build && /home/kieran/.espressif/python_env/idf6.3_py3.12_env/bin/python /home/kieran/Public/espressif/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /home/kieran/Documents/development/platforms/esp32/firmware.c/build/partition_table/partition-table.bin /home/kieran/Documents/development/platforms/esp32/firmware.c/build/firmware.bin
+firmware.bin binary size 0x38980 bytes. Smallest app partition is 0x100000 bytes. 0xc7680 bytes (78%) free.

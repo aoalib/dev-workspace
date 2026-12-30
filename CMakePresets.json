@@ -1,0 +1,62 @@
+{
+    "version": 3,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 21,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "host-debug",
+            "displayName": "Host Debug",
+            "description": "Host build with strict warnings enabled.",
+            "generator": "Unix Makefiles",
+            "binaryDir": "${sourceDir}/build",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "EMBEDDED_ENABLE_WARNINGS": "ON",
+                "EMBEDDED_ENABLE_SANITIZERS": "OFF",
+                "BUILD_TESTING": "ON"
+            }
+        },
+        {
+            "name": "host-sanitized",
+            "displayName": "Host Debug (Sanitizers)",
+            "description": "Host build with AddressSanitizer and UndefinedBehaviorSanitizer.",
+            "generator": "Unix Makefiles",
+            "binaryDir": "${sourceDir}/build-sanitized",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "EMBEDDED_ENABLE_WARNINGS": "ON",
+                "EMBEDDED_ENABLE_SANITIZERS": "ON",
+                "BUILD_TESTING": "ON"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "host-debug",
+            "configurePreset": "host-debug"
+        },
+        {
+            "name": "host-sanitized",
+            "configurePreset": "host-sanitized"
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "host-debug",
+            "configurePreset": "host-debug",
+            "output": {
+                "outputOnFailure": true
+            }
+        },
+        {
+            "name": "host-sanitized",
+            "configurePreset": "host-sanitized",
+            "output": {
+                "outputOnFailure": true
+            }
+        }
+    ]
+}

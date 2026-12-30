@@ -1,0 +1,2 @@
+source /home/kieran/Documents/development/platforms/esp32/firmware.c/build/gdbinit/symbols
+source /home/kieran/Documents/development/platforms/esp32/firmware.c/build/gdbinit/connect
