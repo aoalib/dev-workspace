@@ -1,2 +1,0 @@
-/usr/bin/ar qc libhw_interface.a CMakeFiles/hw_interface.dir/interfaces/uart/hw_uart.c.o CMakeFiles/hw_interface.dir/interfaces/i2c/hw_i2c.c.o CMakeFiles/hw_interface.dir/interfaces/spi/hw_spi.c.o CMakeFiles/hw_interface.dir/interfaces/gpio/hw_gpio.c.o
-/usr/bin/ranlib libhw_interface.a
