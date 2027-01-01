@@ -1,7 +1,0 @@
-<map id="modbus_master_config_t" name="modbus_master_config_t">
-<area shape="rect" id="Node000001" title="Modbus master configuration." alt="" coords="5,196,191,221"/>
-<area shape="rect" id="Node000002" href="$structrs485__t.html" title="RS485 transport state." alt="" coords="63,108,133,133"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,147,101,195,95,195,95,147"/>
-<area shape="rect" id="Node000003" href="$structhw__interface.html" title=" " alt="" coords="45,5,151,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="101,45,101,108,95,108,95,45"/>
-</map>

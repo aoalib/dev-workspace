@@ -1,7 +1,0 @@
-<map id="rs485_set_receive_mode" name="rs485_set_receive_mode">
-<area shape="rect" id="Node000001" title="Set the RS485 transceiver to receive mode." alt="" coords="5,5,189,31"/>
-<area shape="rect" id="Node000002" href="$hw__gpio_8c.html#ac3fec7b24b0b21c9f4de17e489db25f9" title=" " alt="" coords="237,5,380,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,15,223,15,223,21,190,21"/>
-<area shape="rect" id="Node000003" href="$hw__gpio_8c.html#abd32fcd35d43c88ff813ac2a0caf4f14" title=" " alt="" coords="428,5,568,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="380,15,414,15,414,21,380,21"/>
-</map>

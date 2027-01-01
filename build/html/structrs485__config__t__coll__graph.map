@@ -1,5 +1,0 @@
-<map id="rs485_config_t" name="rs485_config_t">
-<area shape="rect" id="Node000001" title="RS485 transport configuration." alt="" coords="5,108,121,133"/>
-<area shape="rect" id="Node000002" href="$structhw__interface.html" title=" " alt="" coords="10,5,117,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="66,45,66,108,61,108,61,45"/>
-</map>

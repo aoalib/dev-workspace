@@ -1,1 +1,0 @@
-/usr/bin/cc -g CMakeFiles/test_hw_uart.dir/unit/test_hw_uart.c.o -o test_hw_uart  ../components/hw_interface/libhw_interface.a ../components/hw_device/libhw_device.a 
